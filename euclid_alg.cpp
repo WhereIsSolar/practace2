@@ -1,4 +1,4 @@
-#include "euclid.h"
+#include "euclid_alg.h"
 
 using namespace std;
 

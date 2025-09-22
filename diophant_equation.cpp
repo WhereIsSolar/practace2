@@ -1,4 +1,4 @@
-#include "diop.h"
+#include "diophant_equation.h"
 
 vector<long> continuedFrac(long num, long denom) {
     vector<long> coef;//коэффициент

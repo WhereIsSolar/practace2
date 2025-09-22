@@ -1,8 +1,8 @@
 #pragma once
 #include <vector>
-#include "euclid.h"
+#include "euclid_alg.h"
 
 using namespace std;
 
-vector<long> continuedFraction(long numerator, long denominator);
+vector<long> continuedFrac(long numerator, long denominator);
 pair<long, long> solve_Diop(long a, long b, long c);

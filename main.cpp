@@ -4,8 +4,8 @@
 #include <string>
 
 #include "axmodp.h"
-#include "euclid.h"
-#include "diop.h"
+#include "euclid_alg.h"
+#include "diophant_equation.h"
 #include "difhell.h"
 #include "gronsfeld.h"
 
@@ -19,7 +19,10 @@ void task1 (uint64_t A, uint64_t X, uint64_t P)
     }
     else{
         res = AXmodPlog(A, X, P);
-        cout << A << "^" << X << " mod " << P << " = " << res << endl;
+        cout << "ответ через двоичный алгоритм: " << A << "^" << X << " mod " << P << " = " << res << endl;
+        
+        res = AXmodP (A, X, P);
+        cout << "ответ через классический алгоритм: "<<A << "^" << X << " mod " << P << " = " << res << endl;
     }
 }
 
@@ -52,23 +55,25 @@ int main()
     uint64_t A, X, P;
     
 loop:
-    cout << "input number to select task\
-        \n 1 - Task 1\
-        \n 2 - Task 2 and Task 3\
-        \n 3 - Task 4 and Task 6\
-        \n 4 - Task 5 \
+    cout << "\n Input number to select option:\
+        \n 1 - Calculate a^x mod p (Task 1)\
+        \n 2 - Calculate Expanded euclid and reciprocal Number (Task 2 and Task 3)\
+        \n 3 - Diffie-hellman and cipher file (Task 4 and Task 6)\
+        \n 4 - Diophantine (Task 5) \
         \n Any other - exit\
         \n >>> ";
     cin >> i;
     switch (i)
     {
     case 1:
+        cout << "Please, input numbers A, X, P (for a^x mod p)" << endl;
         cin >> A >> X >> P;
         task1(A, X, P);
         goto loop;
         break;
 
     case 2:
+        cout << "Please, input numer A and B for euclid alghorithm" << endl;
         cin >> a >> b;
         resTup = ExtGcd(a, b);
         cout << "gcd: " << get<0>(resTup) << " u: " << get<1>(resTup) << " v: " << get<2>(resTup) << endl;
@@ -90,6 +95,7 @@ loop:
         break;
 
     case 4:
+        cout << "Please, input numbers A, B, C for diophantine (X1*A + X2* B = C)" << endl;
         cin >> a >> b >> c;
         task5(a, b, c);
         goto loop;
